@@ -1,4 +1,4 @@
-# InterviewPro
+# InterviewPro - Voice Mock Interview Simulator
 
 InterviewPro is a voice-based mock interview practice website. Choose a job
 role and difficulty level, answer five AI-generated interview questions by
