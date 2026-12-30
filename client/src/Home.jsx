@@ -6,7 +6,7 @@ export default function Home({ onStart }) {
 
   return (
     <div className="max-w-md mx-auto space-y-4">
-      <h1 className="text-3xl font-bold text-blue-700">InterviewPro</h1>
+      <h1 className="text-3xl font-bold text-blue-700">InterviewPro - Voice Mock Interview Simulator</h1>
       <p>Practice your job interview by voice.</p>
 
       <label className="block font-semibold">Job role</label>
