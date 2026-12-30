@@ -6,22 +6,57 @@ speaking or typing, and get a scored report with feedback and a better sample
 answer for every question. Your past scores are saved and shown as a progress
 chart on the History page.
 
+---
+
+## Table of Contents
+
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [How to Run](#how-to-run)
+- [Team](#team)
+
+---
+
 ## Features
 
-- Job roles: Software Engineer, Web Developer, Data Analyst, Teacher
-- Difficulty levels: Easy, Medium, Hard
-- AI-generated interview questions (5 per interview)
-- Hear each question read aloud (text to speech)
-- Answer by voice (speech to text) or by typing
-- AI scoring: overall score, content, clarity and structure (out of 10)
-- Feedback plus a better sample answer for every question
-- History page with a progress chart of past interview scores
+- **Job roles:** Software Engineer, Web Developer, Data Analyst, Teacher
+- **Difficulty levels:** Easy, Medium, Hard
+- **AI questions:** 5 generated questions per interview
+- **Text to speech:** hear each question read aloud
+- **Flexible answers:** answer by voice (speech to text) or by typing
+- **AI scoring:** overall, content, clarity and structure (out of 10)
+- **Feedback:** a better sample answer for every question
+- **Progress tracking:** chart of past scores on the History page
 
 ## Tech Stack
 
-- Frontend: React + Vite + Tailwind CSS + Recharts (`client/`)
-- Backend: Node.js + Express + Multer (`server/`)
-- AI: Groq API (chat model for questions/evaluation, Whisper for speech to text)
+| Layer    | Technology                                   |
+|----------|----------------------------------------------|
+| Frontend | React, Vite, Tailwind CSS, Recharts          |
+| Backend  | Node.js, Express, Multer                     |
+| AI       | Groq API (chat model, Whisper speech to text) |
+
+## Project Structure
+
+```
+interviewpro/
+│
+├── client/                    # React frontend
+│   ┆
+│   └┄┄ src/
+│       ├┄┄ App.jsx            # Page navigation and shared data
+│       ├┄┄ components/
+│       ┆   └┄┄ Navbar.jsx     # Top navigation bar
+│       └┄┄ pages/
+│           ├┄┄ Home.jsx       # Role and difficulty selection
+│           ├┄┄ Interview.jsx  # Questions, voice recording, answer submission
+│           ├┄┄ Report.jsx     # Scored report with feedback
+│           └┄┄ History.jsx    # Past scores and progress chart
+│
+└── server/                    # Express backend
+    └┄┄ index.js               # API routes: questions, transcribe, evaluate
+```
 
 ## How to Run
 
@@ -44,7 +79,7 @@ GROQ_API_KEY=your_groq_api_key_here
 Then start it:
 
 ```bash
-npm start
+node --env-file=.env index.js
 ```
 
 The server runs on http://localhost:3001
@@ -61,21 +96,6 @@ npm run dev
 
 Open the address Vite prints (usually http://localhost:5173) in your browser.
 The client proxies `/api` requests to the server on port 3001.
-
-## Project Structure
-
-```
-interviewpro/
-  client/          React frontend
-    src/
-      App.jsx        Page navigation (Home, Interview, Report, History)
-      Home.jsx       Role and difficulty selection
-      Interview.jsx  Questions, voice recording, answer submission
-      Report.jsx     Scored report with feedback
-      History.jsx    Past scores and progress chart
-  server/          Express backend
-    index.js         API routes: /api/questions, /api/transcribe, /api/evaluate
-```
 
 ## Team
 
