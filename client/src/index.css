@@ -1,1 +1,37 @@
 @import "tailwindcss";
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #312e81, #6d28d9, #db2777) fixed;
+  color: #1f2937;
+}
+
+nav { justify-content: center; flex-wrap: wrap; }
+nav button {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border-color: rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  padding: 8px 18px;
+}
+nav button.bg-blue-600 { background: white; color: #6d28d9; font-weight: 700; }
+
+/* har page ek safed card mein */
+nav ~ * {
+  background: white;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 28px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+button { cursor: pointer; transition: transform 0.15s; }
+button:hover { transform: translateY(-2px); }
+
+nav ~ * button.bg-blue-600 {
+  background: linear-gradient(90deg, #7c3aed, #db2777);
+  border-color: transparent;
+  font-weight: 600;
+}
+h1, h2 { color: #5b21b6; }
